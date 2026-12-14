@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-204530-27C2-NearOptimalExtensionsOfFiniteSidonSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "58e7ec43ff7ddfd46d6aa3aa98173c39e586c972f2e5506f8a97a7b29ed44634",
+      "source": {
+        "revision": "8a86516f3acd2fac462b86c9c27ab4f7710db7c0",
+        "path": "README.md",
+        "sha256": "0365a7747d33a74f4c4540e3bdc50279ccf7c6b2022b1daa833bc290b1c01e05",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section III, question 1, printed page 16, the sentence beginning “For the applications I have in mind”.",
+        "prior_credit": "Paul Erdős posed the extension question. Erdős and Turán proved the asymptotic upper bound for Sidon sets in integer intervals. Singer constructed asymptotically sharp examples without a prescribed finite seed."
+      },
+      "reading": {
+        "en": {
+          "statement": "Given a finite Sidon set $A$ of positive integers, can one find Sidon supersets with size asymptotic to the square root of the interval endpoint? Precisely, for every $\\varepsilon>0$ and every positive integer $L$, does there exist an integer $X\\ge L$ and a Sidon set $C$ such that $A\\subseteq C\\subseteq\\{1,\\ldots,X\\}$ and\n$$\\left|\\frac{|C|}{\\sqrt X}-1\\right|<\\varepsilon?$$",
+          "title": "Near-optimal extensions of finite Sidon sets (Erdős Problem 44)",
+          "value": "The target turns the asymptotic density requirement into a quantified proposition for each prescribed finite set. It records that the interval endpoints can be chosen arbitrarily large while keeping the prescribed elements fixed."
+        },
+        "zh": {
+          "statement": "给定任意正整数有限 Sidon 集 $A$，能否找到大小渐近于区间右端点平方根的 Sidon 超集？具体来说，对每个 $\\varepsilon>0$ 和每个正整数 $L$，是否存在整数 $X\\ge L$ 和 Sidon 集 $C$，使得 $A\\subseteq C\\subseteq\\{1,\\ldots,X\\}$ 且\n$$\\left|\\frac{|C|}{\\sqrt X}-1\\right|<\\varepsilon?$$",
+          "title": "有限 Sidon 集的近平方根规模扩张（Erdős 第 44 题）",
+          "value": "目标把渐近规模写成针对每个给定有限集的量化命题。区间右端点可以选得任意大，给定元素始终保留。"
+        }
+      }
+    }
+  }
 }
