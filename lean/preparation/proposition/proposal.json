@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given a finite Sidon set $A$ of positive integers",
+      "id": "seed",
+      "lean_fragment": "∀ A : Finset ℕ, (∀ a ∈ A, 0 < a) → sidon A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S$ is Sidon if its sums $a+b$, over $a,b\\in S$ with $a\\le b$, determine the pair $(a,b)$ uniquely. Equal summands are allowed.",
+      "id": "sidon",
+      "lean_fragment": "(let sidon : Finset ℕ → Prop := (fun S =>\n  ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n    a ≤ b → c ≤ d → a + b = c + d → a = c ∧ b = d);",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $\\varepsilon>0$ and every positive integer $L$, does there exist an integer $X\\ge L$",
+      "id": "endpoints",
+      "lean_fragment": "  ∀ ε : ℝ, 0 < ε → ∀ L : ℕ, 0 < L →\n    ∃ (X : ℕ) (C : Finset ℕ),\n      L ≤ X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a Sidon set $C$ such that $A\\subseteq C\\subseteq\\{1,\\ldots,X\\}$",
+      "id": "extension",
+      "lean_fragment": "A ⊆ C ∧ C ⊆ Finset.Icc 1 X ∧ sidon C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\left|\\frac{|C|}{\\sqrt X}-1\\right|<\\varepsilon?$$",
+      "id": "relative-error",
+      "lean_fragment": "|(C.card : ℝ) / Real.sqrt (X : ℝ) - 1| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0cfaf31873429006c77c92d9398f7a21c19267ff",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement makes the error tolerance and the lower bound on the endpoint explicit. It expresses the same finite extension question as the index formulation that places the added elements beyond a prescribed cutoff.",
+      "credit": "Paul Erdős asked the extension question in 1984. Erdős and Turán proved the classical interval upper bound. Singer constructed examples that reach the leading constant when no seed is prescribed.",
+      "motivation": "The finite-interval problem asks whether a prescribed finite Sidon set can be kept while the size of its extension approaches the asymptotic maximum along arbitrarily large endpoints.",
+      "statement": "Given a finite Sidon set $A$ of positive integers, can one find Sidon supersets with size asymptotic to the square root of the interval endpoint? Precisely, for every $\\varepsilon>0$ and every positive integer $L$, does there exist an integer $X\\ge L$ and a Sidon set $C$ such that $A\\subseteq C\\subseteq\\{1,\\ldots,X\\}$ and\n$$\\left|\\frac{|C|}{\\sqrt X}-1\\right|<\\varepsilon?$$",
+      "title": "Near-optimal extensions of finite Sidon sets (Erdős Problem 44)"
+    },
+    "zh": {
+      "contribution": "Lean 目标分别量化误差容限和端点下界。它与索引中把新增项放在给定截点之后的有限扩张提问等价。",
+      "credit": "Paul Erdős 在 1984 年提出扩张问题。Erdős 和 Turán 证明了经典区间上界。Singer 的构造在没有预先指定种子时达到渐近主项。",
+      "motivation": "给定一个有限 Sidon 集，问能否保留它的全部元素，并在端点任意大的整数区间中让扩张的规模逼近渐近极值。",
+      "statement": "给定任意正整数有限 Sidon 集 $A$，能否找到大小渐近于区间右端点平方根的 Sidon 超集？具体来说，对每个 $\\varepsilon>0$ 和每个正整数 $L$，是否存在整数 $X\\ge L$ 和 Sidon 集 $C$，使得 $A\\subseteq C\\subseteq\\{1,\\ldots,X\\}$ 且\n$$\\left|\\frac{|C|}{\\sqrt X}-1\\right|<\\varepsilon?$$",
+      "title": "有限 Sidon 集的近平方根规模扩张（Erdős 第 44 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-204530-27C2-NearOptimalExtensionsOfFiniteSidonSets",
+  "review_scope": {
+    "boundary_cases": "L≥1 给出 X≥1。空种子由应用任一单点种子推出。等加数和区间端点都在范围内。异于种子的截点下元素至多删除 N 个。",
+    "correspondence": {
+      "conclusion": "存在自然数 X 与有限 Sidon 集 C，使 X≥L、A⊆C⊆[1,X]，并严格满足 |#C/√X−1|<ε。递增列举 C 即得原文 bᵢ。",
+      "correspondence": "由给定种子的无界端点序列及比值收敛可以满足每对 ε、L。反过来依次取 ε=1/j 和 L≥max(j, 上次端点+1)，可得到原文的渐近式。",
+      "definitions": "递增列举有限集后，无序带重元素对有唯一的非降序代表。要求相同和的两个代表逐项相同，等同于所有 i≤j 的和互异。",
+      "hypotheses": "种子是任意有限正整数 Sidon 集。误差是任意正实数，端点下界是任意正自然数，二者均在构造扩张前给定。",
+      "reviewer": "site-review-CmP7t3Y_Tg99I58sMx4VPh4i86Kbn8y9EkujPH8UwpU",
+      "scope": "审核固定 III.1 的应用所需有限区间扩张及 E44 的截点重述。III.1 前半段的 E707 另有模差覆盖要求，随后 III.2 起转入其它问题。",
+      "source_statement": "Er84b 印刷第 16 页 III.1 在括号后的句子要求一个包含全部给定 aᵢ 的区间 B₂ 序列，长度 t 随 X 任意大满足 t/√X → 1。"
+    },
+    "dependencies": "目标仅从 Mathlib 导入有限集、自然数区间及实数运算。Erdős–Turán 及 Hou–Zhao 的统一上界用于索引反向推导。Singer 的结果给出无指定种子的特例。",
+    "domains": "种子、见证集、端点和下界属于自然数范围，正性和闭区间还原正整数。基数及 X 进入实数域计算平方根、比值和绝对值。",
+    "nonvacuity": "{1} 是合法种子。每个合法种子和每对容限、下界都要求实际见证。ε=1/2 时基数须大于 √X/2，因此 X 任意大时种子本身无法一直充当见证。",
+    "preparer": "site-publication-0cfaf31873429006c77c92d9398f7a21c19267ff",
+    "reviewer": "site-review-CmP7t3Y_Tg99I58sMx4VPh4i86Kbn8y9EkujPH8UwpU",
+    "source_sha256": "b775bd91b7dfd441bd1eff09a8e3f144d0cdbdc36d262eddd4407b13c58b2332",
+    "target_digest": "58e7ec43ff7ddfd46d6aa3aa98173c39e586c972f2e5506f8a97a7b29ed44634"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section III, question 1, printed page 16, the sentence beginning “For the applications I have in mind”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the extension question. Erdős and Turán proved the asymptotic upper bound for Sidon sets in integer intervals. Singer constructed asymptotically sharp examples without a prescribed finite seed.",
+    "revision": "0cfaf31873429006c77c92d9398f7a21c19267ff",
+    "sha256": "b775bd91b7dfd441bd1eff09a8e3f144d0cdbdc36d262eddd4407b13c58b2332"
+  },
+  "source_digest": "b775bd91b7dfd441bd1eff09a8e3f144d0cdbdc36d262eddd4407b13c58b2332",
+  "sources": {
+    "README.md": {
+      "sha256": "b775bd91b7dfd441bd1eff09a8e3f144d0cdbdc36d262eddd4407b13c58b2332"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n(let sidon : Finset ℕ → Prop := (fun S =>\n  ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n    a ≤ b → c ≤ d → a + b = c + d → a = c ∧ b = d);\n∀ A : Finset ℕ, (∀ a ∈ A, 0 < a) → sidon A →\n  ∀ ε : ℝ, 0 < ε → ∀ L : ℕ, 0 < L →\n    ∃ (X : ℕ) (C : Finset ℕ),\n      L ≤ X ∧ A ⊆ C ∧ C ⊆ Finset.Icc 1 X ∧ sidon C ∧\n      |(C.card : ℝ) / Real.sqrt (X : ℝ) - 1| < ε)\n)\n",
+    "state": "preparing",
+    "target_digest": "58e7ec43ff7ddfd46d6aa3aa98173c39e586c972f2e5506f8a97a7b29ed44634"
+  },
+  "target_id": "proposition"
+}

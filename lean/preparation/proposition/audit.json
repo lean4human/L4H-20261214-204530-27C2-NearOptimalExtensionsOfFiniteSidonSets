@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原文若只考虑非空序列，任取单点种子所得见证也会包含空集，故端点与密度条件照旧。",
+      "clause": "seed",
+      "conclusion": "同一组种子元素全部进入见证 C，允许它们在 C 的递增序列中占据任意位置。",
+      "definitions": "把原文严格递增的 aᵢ 视为元素互异的有限集，反向按自然数次序递增枚举。",
+      "dependencies": "种子有限性由 `Finset ℕ` 给出。正性与 Sidon 性都由目标中的显式前提给出。",
+      "hypotheses": "`0 < a` 逐元素给出正整数，`sidon A` 则复现原文对 B₂ 种子的限制。",
+      "nonvacuity": "单点 {1} 当即满足正性及和的唯一性，原题和目标都要给这个具体种子提供见证。",
+      "quantifiers": "先对所有有限种子 A 全称量化，再给定误差和端点下界，最后选择相应扩张。",
+      "scope_and_credit": "归功于 Paul Erdős 在 Er84b 第 16 页 III.1 最后一问提出的任意指定种子扩张。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 S={1,2,3}，1+3 与 2+2 的冲突会被拒绝，验证相等加数确在检验范围。",
+      "clause": "sidon",
+      "conclusion": "相等的和强制同序两对逐项一致。子集沿用同一性质，故删除若干低位元素合法。",
+      "definitions": "非降序是无序带重对的唯一代表。与交换两边加数仍表示同一无序对的定义等价。",
+      "dependencies": "和式唯一性也等价于非零有序差唯一。可用 a−b=c−d 改写成 a+d=c+b，并按两种配对消去零差情形。",
+      "hypotheses": "两个加法对的所有分量都须属于 S，排序允许 a=b 或 c=d，各对角和因此参加比较。",
+      "nonvacuity": "示例 {1,2} 的三个和 2、3、4 互异，{1,2,3} 则因对角和冲突不满足。",
+      "quantifiers": "对 S 内 a、b、c、d 作全称量化，逐一比较满足 a≤b 与 c≤d 的两对。",
+      "scope_and_credit": "沿用 Erdős 的 B₂ 含义及 Erdős–Turán 1941 年论文开头的 i≤j 约定。这里的运算在整数中。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "L≥1 自动推出 X≥1，实数平方根严格为正。若网页省略 M>N′，向种子预加足够大的 t 仍能强制 M≥t。",
+      "clause": "endpoints",
+      "conclusion": "得到 X≥L 的见证，任给误差容限都能在任意指定阈值之外满足。逐次提高 L 可得到 Xⱼ→∞。",
+      "definitions": "X 是容纳 C 的自然数上端点。无界端点和相对误差趋零共同给出原文 o(1) 的含义。",
+      "dependencies": "放大截点使用索引对 N 的全称量化，或者使用隔离旧和、混合和与对角和的大单点构造。",
+      "hypotheses": "索引反向可放大 N′ 并保留种子，因 A⊆[1,N′]。固定外部 Lean 明确要求返回 M>N′。",
+      "nonvacuity": "一个给定或有界的端点族无法满足所有 L，故固定一次有限区间的有限搜索无法替代这些量词。",
+      "quantifiers": "∀ε>0、∀L≥1 后才存在 X≥L。固定种子可沿递增端点取见证，每次仍可另选 C。",
+      "scope_and_credit": "原文的无界选取用误差容限和端点下界展开。Bloom 索引及固定 Formal Conjectures 声明佐证截点重述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正向只移除位于 [1,N] 的非种子元素，损失至多 N。反向 C 的全部元素仍处于 [1,M]。",
+      "clause": "extension",
+      "conclusion": "正向得到 A∪B⊆C 且 B 只含大于 N 的项。反向令 C=A∪B，分别由 A 与 B 的位置得到区间包含。",
+      "definitions": "`Finset.Icc 1 X` 是含端点的 {1,…,X}，`A ⊆ C` 是每个种子元素都保留。",
+      "dependencies": "Sidon 性遗传给子集，且有限集基数在删除至多 N 个元素时最多减少 N。这里的误差损失为 N/√X。",
+      "hypotheses": "正向先取 M=X>N，再令 B=C∩[N+1,X]。A 原已包含在 C 中，且 A⊆[1,N]。",
+      "nonvacuity": "含种子条件排除仅提供一个无关的大 Sidon 集。随 X 增长，固定种子规模不能独自满足 ε=1/2。",
+      "quantifiers": "在固定 A、ε、L 后同时选取 X 和有限集 C，四项区间、包含、Sidon 与规模条件共用这一见证。",
+      "scope_and_credit": "索引中的截点相当于扩张后把种子保留为最初的元素。原刊目标先要求在整数区间包含种子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "边界上即使任一比值等于 1±ε/2，绝对值仍严格小于 ε。正向为删除低位元素预留 η/2。",
+      "clause": "relative-error",
+      "conclusion": "当 X 足够大时，上界给 #C/√X≤1+ε/2，索引给 #C/√X≥1−ε/2，因此两侧均满足严格 ε。",
+      "definitions": "比较量是 C 的基数转为实数后除以 √X，再减去一并取绝对值。双语公式与该运算一致。",
+      "dependencies": "Erdős–Turán 的经典上界已足以提供统一的 o(1) 上侧。Hou–Zhao v3 定理 1.2 及其证明（锚点 #S4.3）给出的改进也蕴含它。",
+      "hypotheses": "由 L>0 和 X≥L 知 √X>0，可将索引下界除以 √X。统一上界适用于 C 所在的区间。",
+      "nonvacuity": "误差可任意小且端点任意大。特别地，ε=1/2 同时约束增长下侧和上侧。",
+      "quantifiers": "要求每个 ε>0 的误差见证。索引的非严格下界可用更小的 ε/2 转换成冻结稿的严格不等式。",
+      "scope_and_credit": "Singer 可以构造达到渐近主项的无指定种子示例。现有三条引文在本题承担出处、重述或上界背景作用。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0138bcc1d07603554c414820935dede25a268832fb99739a05354134859384e5",
+  "repository": "lean4human/L4H-20261214-204530-27C2-NearOptimalExtensionsOfFiniteSidonSets",
+  "reviewer_operation": "site-review-CmP7t3Y_Tg99I58sMx4VPh4i86Kbn8y9EkujPH8UwpU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er84b 印刷第 16 页 III.1 的最后一问固定有限 B₂ 种子，要求整数区间中的 B₂ 超集随无界端点达到 t=√X(1+o(1))。给定 ε、L，可由这样的端点序列选取满足两条件的同一个 X。反过来对固定 A 依次取 εⱼ=1/j、Lⱼ≥max(j,Xⱼ₋₁+1)，得到 Xⱼ→∞ 与 #Cⱼ/√Xⱼ→1。因此证成或否定冻结命题会分别回答整项提问。\n\n冻结目标推出索引时，给定 N≥1、A⊆[1,N] 与 η>0，取 L>N 且 N/√L≤η/2，用容限 η/2 取得 X≥L 和 C。令 M=X、B=C∩[N+1,X]。A∪B⊆C，因而仍为 Sidon。C 中被删的元素都在 [1,N]，最多 N 个，故 # (A∪B)/√M>1−η/2−N/√M≥1−η。保留 A 的同时实现新增元素严格大于 N。\n\n索引推出冻结目标时，给定 A、ε>0 和 L≥1。Erdős–Turán 的区间上界给出 F(M)/√M≤1+o(1)，其中 F(M) 为 [1,M] 内 Sidon 集的最大基数。取 U 使每个 M≥U 有 F(M)/√M≤1+ε/2。以 N′≥max(1,L,U,max(A∪{0})) 为索引新截点，保留 A 并取索引误差 ε/2。固定外部陈述给出 M>N′。令 X=M、C=A∪B，则 1−ε/2≤#C/√X≤1+ε/2，从而严格满足绝对误差 <ε。即使仅按网页字面读出 A∪B⊆[1,M] 而未显式要求 M>N′，也可先添一个 t≥max(L,U) 且 t>2max(A∪{0}) 到种子，再应用索引。旧和小于 t，混合和严格介于 t 与 2t 且互异，对角和是 2t，所以新种子仍为 Sidon，并由 t∈C 得 M≥t。\n\nE707 的完美差集要在循环群中覆盖每个非零剩余类恰好一次。Er84b 将该模问题及其初始段变体放在应用所需句之前。E707 的反例回答的是模条件下的扩张。原刊对这里的有限区间提问说未有进展，所列现代上界和无种子构造各只覆盖一侧或特例。",
+  "source_digest": "b775bd91b7dfd441bd1eff09a8e3f144d0cdbdc36d262eddd4407b13c58b2332",
+  "target_id": "proposition"
+}
